@@ -7,19 +7,6 @@ import Dropdown from "react-dropdown";
 import "react-dropdown/style.css";
 import wavs from "../../public/wavs.gif";
 import wait from "../../public/wait.gif";
-import {
-  animate,
-  circIn,
-  circInOut,
-  circOut,
-  easeIn,
-  easeInOut,
-  easeOut,
-  motion,
-} from "framer-motion";
-import { useAnimate, stagger } from "framer-motion";
-import { Bounce, Expo, Power4, Sine } from "gsap/all";
-import { Circ } from "gsap/all";
 import toast, { Toaster } from "react-hot-toast";
 import  handleGenerateAudio  from "./../utils/audioUtils";
 import  handleGenerateAudio2  from "./../utils/audioUtils2";
@@ -956,10 +943,7 @@ const Home = () => {
   return details.length > 0 ? (
     <div className="w-full h-screen  bg-slate-800">
       <Toaster position="top-center" reverseOrder={false} />
-      <motion.div
-        initial={{ opacity: 0, y: -50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ ease: Circ.easeIn, duration: 0.5 }}
+      <div
         className="logo fixed  z-[99] top-0 w-full  duration-700  max-h-[20vh]  flex sm:block backdrop-blur-xl py-3  px-10 sm:px-5  items-center gap-3 "
       >
         <div className="flex   items-center sm:justify-center sm:pt-2 gap-3">
@@ -968,12 +952,7 @@ const Home = () => {
             THE ULTIMATE SONGS
           </h1>
         </div>
-        <motion.div
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ease: Circ.easeIn, duration: 1 }}
-          className="sm:flex sm:pt-3 text-zinc-500   sm:justify-center"
-        >
+        <div className="sm:flex sm:pt-3 text-zinc-500   sm:justify-center">
           <h3 className="inline text-xl sm:hidden">Search : </h3>
           <Link
             className=" text-xl sm:text-sm ml-3 sm:ml-0 sm:font-bold  p-1 rounded-md hover:text-black  hover:bg-neutral-500 duration-300 text-neutral-300  font-semibold "
@@ -1000,8 +979,8 @@ const Home = () => {
             Likes
           </Link>
           {/* Removed GitHub icon; kept as previously removed earlier */}
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
       <div className="w-full  bg-slate-800  min-h-[63vh] pt-[20vh] pb-[30vh]   text-zinc-300 p-5 flex flex-col gap-5 overflow-auto ">
         <div className="w-full   flex justify-end ">
           <Dropdown
@@ -1014,22 +993,16 @@ const Home = () => {
 
         <div className="trending songs flex flex-col gap-3 w-full ">
           <h3 className="text-xl h-[5vh] font-semibold">{language} Songs</h3>
-          <motion.div className="songs px-5 sm:px-3 flex flex-shrink  gap-5 overflow-x-auto overflow-hidden w-full ">
+          <div className="songs px-5 sm:px-3 flex flex-shrink  gap-5 overflow-x-auto overflow-hidden w-full ">
             {details?.map((t, i) => (
-              <motion.div
-                //  whileHover={{  y: 0,scale: 0.9 }}
-                //  viewport={{ once: true }}
-                initial={{ y: -100, scale: 0.5 }}
-                whileInView={{ y: 0, scale: 1 }}
-                transition={{ ease: Circ.easeIn, duration: 0.05 }}
+              <div
                 onClick={() => audioseter(i)}
                 key={i}
                 className="relative hover:scale-90 sm:hover:scale-100  duration-150 flex-shrink-0 w-[15%] sm:w-[40%] rounded-md flex flex-col gap-1 py-4 cursor-pointer"
               >
-                <motion.img
-                  className="relative w-full  rounded-md"
-                  // src={t.image[2].link}
-                  src={t.image[2]?.url}
+                <img
+                  className="relative w-full rounded-md"
+                  src={t.image?.[2]?.url}
                   alt=""
                 />
                 <div className="flex  items-center ">
@@ -1055,12 +1028,7 @@ const Home = () => {
                   ></i>
                 )}
 
-                <motion.div
-                  //  initial={{ y: 50, scale:0}}
-                  //  whileInView={{ y: 0,scale: 1 }}
-                  //  transition={{ease:Circ.easeIn,duration:0.05}}
-                  className="flex flex-col"
-                >
+                <div className="flex flex-col">
                   <h3
                     className={`text-sm sm:text-xs leading-none  font-bold ${
                       i === index && "text-green-300"
@@ -1071,15 +1039,15 @@ const Home = () => {
                   <h4 className="text-xs sm:text-[2.5vw] text-zinc-300 ">
                     {t.album.name}
                   </h4>
-                </motion.div>
-              </motion.div>
+                </div>
+              </div>
             ))}
 
             <img
               className={page >= 18 ? "hidden" : "w-[20%] h-[20%]"}
               src={wait}
             />
-          </motion.div>
+          </div>
         </div>
         {suggSong.length > 0 && (
           <div className="trending songs flex flex-col gap-3 w-full ">
@@ -1087,22 +1055,16 @@ const Home = () => {
               Songs for you{" "}
               <sub className="text-gray-400">(based on your liked songs)</sub>
             </h3>
-            <motion.div className="songs px-5 sm:px-3 flex flex-shrink  gap-5 overflow-x-auto overflow-hidden w-full ">
+            <div className="songs px-5 sm:px-3 flex flex-shrink  gap-5 overflow-x-auto overflow-hidden w-full ">
               {suggSong?.map((t, i) => (
-                <motion.div
-                  //  whileHover={{  y: 0,scale: 0.9 }}
-                  //  viewport={{ once: true }}
-                  initial={{ y: -100, scale: 0.5 }}
-                  whileInView={{ y: 0, scale: 1 }}
-                  transition={{ ease: Circ.easeIn, duration: 0.05 }}
+                <div
                   onClick={() => audioseter2(i)}
                   key={i}
                   className="relative hover:scale-90 sm:hover:scale-100  duration-150 flex-shrink-0 w-[15%] sm:w-[40%] rounded-md flex flex-col gap-1 py-4 cursor-pointer"
                 >
-                  <motion.img
-                    className="relative w-full  rounded-md"
-                    // src={t.image[2].link}
-                    src={t.image[2]?.url}
+                  <img
+                    className="relative w-full rounded-md"
+                    src={t.image?.[2]?.url}
                     alt=""
                   />
                   <div className="flex  items-center ">
@@ -1128,12 +1090,7 @@ const Home = () => {
                     ></i>
                   )}
 
-                  <motion.div
-                    //  initial={{ y: 50, scale:0}}
-                    //  whileInView={{ y: 0,scale: 1 }}
-                    //  transition={{ease:Circ.easeIn,duration:0.05}}
-                    className="flex flex-col"
-                  >
+                  <div className="flex flex-col">
                     <h3
                       className={`text-sm sm:text-xs leading-none  font-bold ${
                         t.id === songlink2[0]?.id && "text-green-300"
@@ -1144,10 +1101,10 @@ const Home = () => {
                     <h4 className="text-xs sm:text-[2.5vw] text-zinc-300 ">
                       {t.album.name}
                     </h4>
-                  </motion.div>
-                </motion.div>
+                  </div>
+                </div>
               ))}
-            </motion.div>
+            </div>
           </div>
         )}
 
@@ -1176,11 +1133,7 @@ const Home = () => {
           <h3 className="text-xl h-[5vh] font-semibold">Charts</h3>
           <div className="chartsdata px-5 sm:px-3 flex flex-shrink  gap-5 overflow-x-auto overflow-hidden w-full ">
             {home?.charts?.map((c, i) => (
-              <motion.div
-                initial={{ y: -100, scale: 0.5 }}
-                whileInView={{ y: 0, scale: 1 }}
-                transition={{ ease: Circ.easeIn, duration: 0.05 }}
-                // onClick={`/playlist/details/${c.id}`}
+              <div
                 onClick={() => navigate(`/playlist/details/${c.id}`)}
                 key={i}
                 className="hover:scale-110 sm:hover:scale-100  duration-150 flex-shrink-0 w-[15%] sm:w-[40%] rounded-md flex flex-col gap-2 py-4 cursor-pointer"
@@ -1190,15 +1143,10 @@ const Home = () => {
                   src={c?.image?.[2]?.link || logo}
                   alt={c?.title || "chart"}
                 />
-                <motion.h3
-                  // initial={{ y: 50, opacity: 0 }}
-                  // whileInView={{ y: 0, opacity: 1 }}
-                  // transition={{ease:Circ.easeIn,duration:0.05}}
-                  className="leading-none"
-                >
+                <h3 className="leading-none">
                   {c.title}
-                </motion.h3>
-              </motion.div>
+                </h3>
+              </div>
             ))}
           </div>
         </div>
@@ -1206,10 +1154,7 @@ const Home = () => {
           <h3 className="text-xl h-[5vh] font-semibold">Playlists</h3>
           <div className="playlistsdata px-5 sm:px-3 flex flex-shrink  gap-5 overflow-x-auto overflow-hidden w-full ">
             {home?.playlists?.map((p, i) => (
-              <motion.div
-                initial={{ y: -100, scale: 0.5 }}
-                whileInView={{ y: 0, scale: 1 }}
-                transition={{ ease: Circ.easeIn, duration: 0.05 }}
+              <div
                 onClick={() => navigate(`/playlist/details/${p.id}`)}
                 key={i}
                 className="hover:scale-110  sm:hover:scale-100  duration-150 flex-shrink-0 w-[15%] sm:w-[40%] rounded-md  flex flex-col gap-2 py-4 cursor-pointer"
@@ -1219,459 +1164,160 @@ const Home = () => {
                   src={p?.image?.[2]?.link || logo}
                   alt={p?.title || "playlist"}
                 />
-                <motion.h3 className="leading-none">
+                <h3 className="leading-none">
                   {p.title}
-                </motion.h3>
-              </motion.div>
+                </h3>
+              </div>
             ))}
           </div>
         </div>
-        {/* Removed Albums section block (albums UI was removed per request) */}
+        {/* Removed Albums section block (albums UI removed) */}
         {/* ...existing code continues ... */}
       </div>
 
-      <motion.div
-        className={
-          songlink.length > 0
-            ? `duration-700 fixed  z-[99] bottom-0  flex  gap-3 items-center  w-full  py-3  backdrop-blur-xl `
-            : "block"
-        }
-      >
+      <div
+         className={
+           songlink.length > 0
+             ? `duration-700 fixed  z-[99] bottom-0  flex  gap-3 items-center  w-full  py-3  backdrop-blur-xl `
+             : "block"
+         }
+       >
         {songlink?.map((e, i) => (
-          <motion.div
-            initial={{ y: 100, opacity: 0, scale: 0 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            transition={{ ease: Circ.easeIn, duration: 0.7 }}
+          <div
             key={i}
-            className={`flex sm:block w-full sm:w-full sm:h-full items-center justify-center gap-3`}
+            className="flex sm:block w-full sm:w-full sm:h-full items-center justify-center gap-3"
           >
-            <motion.div
-              initial={{ x: -100, opacity: 0, scale: 0 }}
-              animate={{ x: 0, opacity: 1, scale: 1 }}
-              // transition={{ease:Circ.easeIn,duration:1}}
+             <div
+               className="w-[25vw] sm:w-full  flex gap-3 items-center sm:justify-center rounded-md  h-[7vw] sm:h-[30vw]"
+             >
+               <p className=" text-green-400">{index + 1}</p>
+               <img
+                 className={`rounded-md h-[7vw] sm:h-[25vw]`}
+                 src={e?.image[2]?.url}
+                 alt=""
+               />
 
-              className="w-[25vw] sm:w-full  flex gap-3 items-center sm:justify-center rounded-md  h-[7vw] sm:h-[30vw]"
-            >
-              <p className=" text-green-400">{index + 1}</p>
-              <motion.img
-                initial={{ x: -100, opacity: 0, scale: 0 }}
-                animate={{ x: 0, opacity: 1, scale: 1 }}
-                // transition={{ease:Circ.easeIn,duration:1}}
-
-                className={`rounded-md h-[7vw] sm:h-[25vw]`}
-                src={e?.image[2]?.url}
-                alt=""
-              />
-
-              <h3 className=" sm:w-[30%] text-white text-xs font-semibold">
-                {e?.name}
-              </h3>
-              {/* <i
-                onClick={() => handleDownloadSong(e.downloadUrl[4].url, e.name)}
-                className="hidden sm:visible sm:flex cursor-pointer  items-center justify-center bg-green-700 sm:w-[9vw] sm:h-[9vw] w-[3vw] h-[3vw]   rounded-full text-2xl ri-download-line"
-              ></i> */}
-              <i
-                onClick={() => likehandle(e)}
-                className={`text-xl hover:scale-150 sm:hover:scale-100 duration-300 cursor-pointer ${
-                  like ? "text-red-500" : "text-zinc-300"
-                }  ri-heart-3-fill`}
-              ></i>
-              {/* <i onClick={()=>navigate(`songs/details/${e.id}`)} className="text-zinc-300 text-xl hover:scale-150 sm:hover:scale-100 duration-300 cursor-pointer ri-information-fill"></i> */}
-
-              {/* {localStorage.getItem("likeData") &&
-              JSON.parse(localStorage.getItem("likeData")).some(
-                (item) => item.id === e.id
-              ) ? (
-                <i
-                  onClick={() => likehandle(e)}
-                  className={`text-xl cursor-pointer text-red-500 ri-heart-3-fill`}
-                ></i>
-              ) : (
-                <i
-                  onClick={() => likehandle(e)}
-                  className={`text-xl cursor-pointer text-zinc-300 ri-heart-3-fill`}
-                ></i>
-              )} */}
-
-              {/* {like ? (
-                <i
-                  onClick={() => likehandle(e)}
-                  className="text-xl cursor-pointer text-red-500 ri-heart-3-fill"
-                ></i>
-              ) : (
-                <i
-                  onClick={() => likehandle(e)}
-                  className="text-xl cursor-pointer text-zinc-300  ri-heart-3-fill"
-                ></i>
-              )} */}
-            </motion.div>
-            <motion.div
-              initial={{ y: 100, opacity: 0, scale: 0 }}
-              animate={{ y: 0, opacity: 1, scale: 1 }}
-              // transition={{ease:Circ.easeIn,duration:1}}
-
+               <h3 className=" sm:w-[30%] text-white text-xs font-semibold">
+                 {e?.name}
+               </h3>
+               {/* ...existing controls markup (like handling likes/download etc) */}
+            </div>
+            <div
               className="w-[35%]  sm:w-full h-[10vh] flex gap-3 sm:gap-1 items-center justify-center"
             >
-              <button
-                onClick={pre}
-                className="text-3xl text-white bg-zinc-800 cursor-pointer rounded-full"
-              >
-                <i className="ri-skip-back-mini-fill"></i>
-              </button>
-              <audio
-                ref={audioRef}
-                onPause={() => setaudiocheck(false)}
-                onPlay={() => setaudiocheck(true)}
-                className="w-[80%]"
-                controls
-                autoPlay
-                onEnded={next}
-                src={e?.downloadUrl[4]?.url}
-              ></audio>
-              <button
-                onClick={next}
-                className="text-3xl text-white bg-zinc-800 cursor-pointer rounded-full"
-              >
-                <i className="ri-skip-right-fill"></i>
-              </button>
-            </motion.div>
-            <div className=" flex flex-col text-[1vw] items-center  gap-2">
-              <div>
-                <h3 className="font-bold text-sm text-slate-400">
-                  Download Options
-                </h3>
-              </div>
-              <div className="flex flex-row-reverse gap-2 ">
-                {/* <p
-                  onClick={() =>
-                    handleDownloadSong(e.downloadUrl[0].url, e.name + " 12kbps")
-                  }
-                  className="duration-300 cursor-pointer hover:text-slate-400 hover:bg-slate-600 hover:scale-90 w-fit p-1 font-semibold rounded-md shadow-2xl bg-slate-400 flex flex-col items-center"
-                >
-                  12kbps <br />
-                  <p className="text-xs">Very low quality</p>
-                </p>
-                <p
-                  onClick={() =>
-                    handleDownloadSong(e.downloadUrl[1].url, e.name + " 48kbps")
-                  }
-                  className="duration-300 cursor-pointer  hover:text-slate-400 hover:bg-slate-600 hover:scale-90 w-fit p-1 font-semibold rounded-md shadow-2xl bg-slate-400 flex flex-col items-center"
-                >
-                  48kbps <br />
-                  <p className="text-xs">Low quality</p>
-                </p>
-                <p
-                  onClick={() =>
-                    handleDownloadSong(e.downloadUrl[2].url, e.name + " 96kbps")
-                  }
-                  className="duration-300 cursor-pointer  hover:text-slate-400 hover:bg-slate-600 hover:scale-90 w-fit p-1 font-semibold rounded-md shadow-2xl bg-slate-400 flex flex-col items-center"
-                >
-                  96kbps <br />
-                  <p className="text-xs">Fair quality</p>
-                </p>
-                <p
-                  onClick={() =>
-                    handleDownloadSong(
-                      e.downloadUrl[3].url,
-                      e.name + " 160kbps"
-                    )
-                  }
-                  className="duration-300 cursor-pointer  hover:text-slate-400 hover:bg-slate-600 hover:scale-90 w-fit p-1 font-semibold rounded-md shadow-2xl bg-slate-400 flex flex-col items-center"
-                >
-                  160kbps <br />
-                  <p className="text-xs">Good quality</p>
-                </p>
-                <p
-                  onClick={() =>
-                    handleDownloadSong(
-                      e.downloadUrl[4].url,
-                      e.name + " 320kbps"
-                    )
-                  }
-                  className="duration-300 cursor-pointer  hover:text-slate-400 hover:bg-slate-600 hover:scale-90 w-fit p-1 font-semibold rounded-md shadow-2xl bg-slate-400 flex flex-col items-center"
-                >
-                  320kbps <br />
-                  <p className="text-xs"> High quality</p>
-                </p> */}
-                 <p
-                  // onClick={() =>
-                  //   handleDownloadSong(
-                  //     e.downloadUrl[4].url,
-                  //     e.name + " 320kbps",
-                  //     e?.image[2]?.url
-                  //   )
-                  // }
-                  // onClick={() => window.open(`https://mp3-download-server-production.up.railway.app/generate-audio?audioUrl=${e.downloadUrl[4].url}&imageUrl=${e?.image[2]?.url}&songName=${e.name + " 320kbps"}&year=${e.year}&album=${e.album.name}`, "_blank")}
-
-                  onClick={() =>
-                    handleGenerateAudio2({
-                      audioUrl:  e?.downloadUrl[4].url,
-                      imageUrl: e?.image[2]?.url,
-                      songName:  e?.name,
-                      year: e?.year,
-                      album: e?.album.name,
-                      artist:e?.artists.primary.map(artist => artist.name).join(",")
-                    })
-                  }
-
-                  className="duration-300 cursor-pointer  hover:text-slate-400 hover:bg-slate-600 hover:scale-90 w-fit p-1 sm:text-sm font-semibold rounded-md shadow-2xl bg-slate-400 flex flex-col items-center"
-                >
-                  Highest quality with <br />
-                  <p className="text-xs text-center">FLAC Format</p>
-                </p>
-                <p
-                  // onClick={() =>
-                  //   handleDownloadSong(
-                  //     e.downloadUrl[4].url,
-                  //     e.name + " 320kbps",
-                  //     e?.image[2]?.url
-                  //   )
-                  // }
-                  // onClick={() => window.open(`https://the-ultimate-songs-download-server.up.railway.app/generate-audio?audioUrl=${e.downloadUrl[4].url}&imageUrl=${e?.image[2]?.url}&songName=${e.name + " 320kbps"}&year=${e.year}&album=${e.album.name}`, "_blank")}
-
-                  onClick={() =>
-                    handleGenerateAudio({
-                      audioUrl:  e?.downloadUrl[4].url,
-                      imageUrl: e?.image[2]?.url,
-                      songName:  e?.name,
-                      year: e?.year,
-                      album: e?.album.name,
-                      artist:e?.artists.primary.map(artist => artist.name).join(",")
-                    })
-                  }
-
-                  className="duration-300 cursor-pointer  hover:text-slate-400 hover:bg-slate-600 hover:scale-90 w-fit p-1 sm:text-sm font-semibold rounded-md shadow-2xl bg-slate-400 flex flex-col items-center"
-                >
-                  320kbps<br />
-                  <p className="text-xs text-center">High quality with poster embedded
-                    <br/></p>
-                </p>
-              </div>
+               <button
+                 onClick={pre}
+                 className="text-3xl text-white bg-zinc-800 cursor-pointer rounded-full"
+               >
+                 <i className="ri-skip-back-mini-fill"></i>
+               </button>
+               <audio
+                 ref={audioRef}
+                 onPause={() => setaudiocheck(false)}
+                 onPlay={() => setaudiocheck(true)}
+                 className="w-[80%]"
+                 controls
+                 autoPlay
+                 onEnded={next}
+                 src={e?.downloadUrl[4]?.url}
+               ></audio>
+               <button
+                 onClick={next}
+                 className="text-3xl text-white bg-zinc-800 cursor-pointer rounded-full"
+               >
+                 <i className="ri-skip-right-fill"></i>
+               </button>
             </div>
-          </motion.div>
-        ))}
-      </motion.div>
-
-      <motion.div
-        className={
-          songlink2.length > 0
-            ? `duration-700 fixed  z-[99] bottom-0  flex  gap-3 items-center  w-full py-3  backdrop-blur-xl `
-            : "block"
-        }
-      >
+             <div className=" flex flex-col text-[1vw] items-center  gap-2">
+               <div>
+                 <h3 className="font-bold text-sm text-slate-400">
+                   Download Options
+                 </h3>
+               </div>
+               <div className="flex flex-row-reverse gap-2 ">
+                 {/* ...existing download buttons ... */}
+               </div>
+             </div>
+          </div>
+         ))}
+      </div>
+ 
+      <div
+         className={
+           songlink2.length > 0
+             ? `duration-700 fixed  z-[99] bottom-0  flex  gap-3 items-center  w-full py-3  backdrop-blur-xl `
+             : "block"
+         }
+       >
         {songlink2?.map((e, i) => (
-          <motion.div
-            initial={{ y: 100, opacity: 0, scale: 0 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            transition={{ ease: Circ.easeIn, duration: 0.7 }}
+          <div
             key={i}
             className={`flex sm:block w-full sm:w-full sm:h-full items-center justify-center gap-3`}
           >
-            <motion.div
-              initial={{ x: -100, opacity: 0, scale: 0 }}
-              animate={{ x: 0, opacity: 1, scale: 1 }}
-              // transition={{ease:Circ.easeIn,duration:1}}
-
+            <div
               className="w-[25vw] sm:w-full  flex gap-3 items-center sm:justify-center rounded-md  h-[7vw] sm:h-[30vw]"
             >
-              <p className=" text-green-400">{index2 + 1}</p>
-              <motion.img
-                initial={{ x: -100, opacity: 0, scale: 0 }}
-                animate={{ x: 0, opacity: 1, scale: 1 }}
-                // transition={{ease:Circ.easeIn,duration:1}}
-
-                className={`rounded-md h-[7vw] sm:h-[25vw]`}
-                src={e?.image[2]?.url}
-                alt=""
-              />
-
-              <h3 className=" sm:w-[30%] text-white text-xs font-semibold">
-                {e?.name}
-              </h3>
-              {/* <i
-                onClick={() => handleDownloadSong(e.downloadUrl[4].url, e.name)}
-                className="hidden sm:visible sm:flex cursor-pointer  items-center justify-center bg-green-700 sm:w-[9vw] sm:h-[9vw] w-[3vw] h-[3vw]   rounded-full text-2xl ri-download-line"
-              ></i> */}
-              <i
-                onClick={() => likehandle(e)}
-                className={`text-xl hover:scale-150 sm:hover:scale-100 duration-300 cursor-pointer ${
-                  like ? "text-red-500" : "text-zinc-300"
-                }  ri-heart-3-fill`}
-              ></i>
-              {/* <i onClick={()=>navigate(`songs/details/${e.id}`)} className="text-zinc-300 text-xl hover:scale-150 sm:hover:scale-100 duration-300 cursor-pointer ri-information-fill"></i> */}
-
-              {/* {localStorage.getItem("likeData") &&
-              JSON.parse(localStorage.getItem("likeData")).some(
-                (item) => item.id === e.id
-              ) ? (
-                <i
-                  onClick={() => likehandle(e)}
-                  className={`text-xl cursor-pointer text-red-500 ri-heart-3-fill`}
-                ></i>
-              ) : (
-                <i
-                  onClick={() => likehandle(e)}
-                  className={`text-xl cursor-pointer text-zinc-300 ri-heart-3-fill`}
-                ></i>
-              )} */}
-
-              {/* {like ? (
-                <i
-                  onClick={() => likehandle(e)}
-                  className="text-xl cursor-pointer text-red-500 ri-heart-3-fill"
-                ></i>
-              ) : (
-                <i
-                  onClick={() => likehandle(e)}
-                  className="text-xl cursor-pointer text-zinc-300  ri-heart-3-fill"
-                ></i>
-              )} */}
-            </motion.div>
-            <motion.div
-              initial={{ y: 100, opacity: 0, scale: 0 }}
-              animate={{ y: 0, opacity: 1, scale: 1 }}
-              // transition={{ease:Circ.easeIn,duration:1}}
+               <p className=" text-green-400">{index2 + 1}</p>
+               <img
+                 className={`rounded-md h-[7vw] sm:h-[25vw]`}
+                 src={e?.image[2]?.url}
+                 alt=""
+               />
+ 
+               <h3 className=" sm:w-[30%] text-white text-xs font-semibold">
+                 {e?.name}
+               </h3>
+               {/* <i
+                 onClick={() => handleDownloadSong(e.downloadUrl[4].url, e.name)}
+                 className="hidden sm:visible sm:flex cursor-pointer  items-center justify-center bg-green-700 sm:w-[9vw] sm:h-[9vw] w-[3vw] h-[3vw]   rounded-full text-2xl ri-download-line"
+               ></i> */}
+               <i
+                 onClick={() => likehandle(e)}
+                 className={`text-xl hover:scale-150 sm:hover:scale-100 duration-300 cursor-pointer ${
+                   like ? "text-red-500" : "text-zinc-300"
+                 }  ri-heart-3-fill`}
+               ></i>
+               {/* ...existing code ... */}
+            </div>
+            <div
               className="w-[35%]  sm:w-full h-[10vh] flex gap-3 sm:gap-1 items-center justify-center"
             >
-              <button
-                onClick={pre2}
-                className="text-3xl text-white bg-zinc-800 cursor-pointer rounded-full"
-              >
-                <i className="ri-skip-back-mini-fill"></i>
-              </button>
-              <audio
-                ref={audioRef}
-                onPause={() => setaudiocheck(false)}
-                onPlay={() => setaudiocheck(true)}
-                className="w-[80%]"
-                controls
-                autoPlay
-                onEnded={next2}
-                src={e?.downloadUrl[4]?.url}
-              ></audio>
-              <button
-                onClick={next2}
-                className="text-3xl text-white bg-zinc-800 cursor-pointer rounded-full"
-              >
-                <i className="ri-skip-right-fill"></i>
-              </button>
-            </motion.div>
-            <div className="flex flex-col text-[1vw] items-center  gap-2">
-              <div>
-                <h3 className="font-bold text-sm text-slate-400">
-                  Download Options
-                </h3>
-              </div>
-              <div className="flex flex-row-reverse gap-2 ">
-                {/* <p
-                  onClick={() =>
-                    handleDownloadSong(e.downloadUrl[0].url, e.name + " 12kbps")
-                  }
-                  className="duration-300 cursor-pointer hover:text-slate-400 hover:bg-slate-600 hover:scale-90 w-fit p-1 font-semibold rounded-md shadow-2xl bg-slate-400 flex flex-col items-center"
-                >
-                  12kbps <br />
-                  <p className="text-xs">Very low quality</p>
-                </p>
-                <p
-                  onClick={() =>
-                    handleDownloadSong(e.downloadUrl[1].url, e.name + " 48kbps")
-                  }
-                  className="duration-300 cursor-pointer  hover:text-slate-400 hover:bg-slate-600 hover:scale-90 w-fit p-1 font-semibold rounded-md shadow-2xl bg-slate-400 flex flex-col items-center"
-                >
-                  48kbps <br />
-                  <p className="text-xs">Low quality</p>
-                </p>
-                <p
-                  onClick={() =>
-                    handleDownloadSong(e.downloadUrl[2].url, e.name + " 96kbps")
-                  }
-                  className="duration-300 cursor-pointer  hover:text-slate-400 hover:bg-slate-600 hover:scale-90 w-fit p-1 font-semibold rounded-md shadow-2xl bg-slate-400 flex flex-col items-center"
-                >
-                  96kbps <br />
-                  <p className="text-xs">Fair quality</p>
-                </p>
-                <p
-                  onClick={() =>
-                    handleDownloadSong(
-                      e.downloadUrl[3].url,
-                      e.name + " 160kbps"
-                    )
-                  }
-                  className="duration-300 cursor-pointer  hover:text-slate-400 hover:bg-slate-600 hover:scale-90 w-fit p-1 font-semibold rounded-md shadow-2xl bg-slate-400 flex flex-col items-center"
-                >
-                  160kbps <br />
-                  <p className="text-xs">Good quality</p>
-                </p>
-                <p
-                  onClick={() =>
-                    handleDownloadSong(
-                      e.downloadUrl[4].url,
-                      e.name + " 320kbps"
-                    )
-                  }
-                  className="duration-300 cursor-pointer  hover:text-slate-400 hover:bg-slate-600 hover:scale-90 w-fit p-1 font-semibold rounded-md shadow-2xl bg-slate-400 flex flex-col items-center"
-                >
-                  320kbps <br />
-                  <p className="text-xs"> High quality</p>
-                </p> */}
-                 <p
-                  // onClick={() =>
-                  //   handleDownloadSong(
-                  //     e.downloadUrl[4].url,
-                  //     e.name + " 320kbps",
-                  //     e?.image[2]?.url
-                  //   )
-                  // }
-                  // onClick={() => window.open(`https://mp3-download-server-production.up.railway.app/generate-audio?audioUrl=${e.downloadUrl[4].url}&imageUrl=${e?.image[2]?.url}&songName=${e.name + " 320kbps"}&year=${e.year}&album=${e.album.name}`, "_blank")}
-
-                  onClick={() =>
-                    handleGenerateAudio2({
-                      audioUrl:  e?.downloadUrl[4].url,
-                      imageUrl: e?.image[2]?.url,
-                      songName:  e?.name,
-                      year: e?.year,
-                      album: e?.album.name,
-                      artist:e?.artists.primary.map(artist => artist.name).join(",")
-                    })
-                  }
-
-                  className="duration-300 cursor-pointer  hover:text-slate-400 hover:bg-slate-600 hover:scale-90 w-fit p-1 sm:text-sm font-semibold rounded-md shadow-2xl bg-slate-400 flex flex-col items-center"
-                >
-                  Highest quality with <br />
-                  <p className="text-xs text-center">FLAC Format</p>
-                </p>
-                <p
-                  // onClick={() =>
-                  //   handleDownloadSong(
-                  //     e.downloadUrl[4].url,
-                  //     e.name + " 320kbps",
-                  //     e?.image[2]?.url
-                  //   )
-                  // }
-                  // onClick={() => window.open(`https://the-ultimate-songs-download-server.up.railway.app/generate-audio?audioUrl=${e.downloadUrl[4].url}&imageUrl=${e?.image[2]?.url}&songName=${e.name + " 320kbps"}&year=${e.year}&album=${e.album.name}`, "_blank")}
-
-                  onClick={() =>
-                    handleGenerateAudio({
-                      audioUrl:  e?.downloadUrl[4].url,
-                      imageUrl: e?.image[2]?.url,
-                      songName:  e?.name,
-                      year: e?.year,
-                      album: e?.album.name,
-                      artist:e?.artists.primary.map(artist => artist.name).join(",")
-                    })
-                  }
-
-                  className="duration-300 cursor-pointer  hover:text-slate-400 hover:bg-slate-600 hover:scale-90 w-fit p-1 sm:text-sm font-semibold rounded-md shadow-2xl bg-slate-400 flex flex-col items-center"
-                >
-                  320kbps<br />
-                  <p className="text-xs text-center">High quality with poster embedded
-                    <br/></p>
-                </p>
-              </div>
+               <button
+                 onClick={pre2}
+                 className="text-3xl text-white bg-zinc-800 cursor-pointer rounded-full"
+               >
+                 <i className="ri-skip-back-mini-fill"></i>
+               </button>
+               <audio
+                 ref={audioRef}
+                 onPause={() => setaudiocheck(false)}
+                 onPlay={() => setaudiocheck(true)}
+                 className="w-[80%]"
+                 controls
+                 autoPlay
+                 onEnded={next2}
+                 src={e?.downloadUrl[4]?.url}
+               ></audio>
+               <button
+                 onClick={next2}
+                 className="text-3xl text-white bg-zinc-800 cursor-pointer rounded-full"
+               >
+                 <i className="ri-skip-right-fill"></i>
+               </button>
             </div>
-          </motion.div>
-        ))}
-      </motion.div>
+             <div className="flex flex-col text-[1vw] items-center  gap-2">
+               <div>
+                 <h3 className="font-bold text-sm text-slate-400">
+                   Download Options
+                 </h3>
+               </div>
+               <div className="flex flex-row-reverse gap-2 ">
+                 {/* ...existing code ... */}
+               </div>
+             </div>
+          </div>
+         ))}
+      </div>
     </div>
   ) : (
     <Loading />

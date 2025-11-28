@@ -190,7 +190,168 @@ const App = () => {
       } catch {}
     }, 3000);
 
+    // NEW: Attach Enter key handler to search inputs so pressing Enter triggers search
+    // widen the input selectors to include generic text inputs and role searchbox
+    const searchInputSelectors = [
+      'input[type="search"]',
+      'input[role="searchbox"]',
+      'input[aria-label*="search"]',
+      'input[name="q"]',
+      'input[id*="search"]',
+      '.search-input',
+      '#search-input',
+      'input[type="text"].search',
+      'input[type="text"]'
+    ].join(",");
+
+    // include many common search button selectors to click on enter (extended to clickable elements)
+    const searchButtonSelectors = [
+      'button[type="submit"]',
+      'input[type="submit"]',
+      'button[aria-label*="search"]',
+      'button[title*="search"]',
+      'button[class*="search"]',
+      'button[class*="Search"]',
+      '.search-button',
+      '.search-btn',
+      '.btn-search',
+      '.submit-search',
+      '.searchSubmit',
+      '[data-action="search"]',
+      '[data-testid*="search"]',
+      '[data-role="search"]',
+      'a[role="button"]',
+      'div[role="button"]',
+      'svg[aria-label*="search"]',
+      'svg[class*="search"]'
+    ].join(",");
+
+    // Helper: find a reasonable search button inside a container (or globally)
+    const findSearchButton = (container) => {
+      try {
+        // Prefer matching selectors
+        const bySelector = container?.querySelector(searchButtonSelectors) || document.querySelector(searchButtonSelectors);
+        if (bySelector) return bySelector;
+        // Try to find a button by text content (Search, Go, Find, Submit)
+        const candidates = Array.from((container || document).querySelectorAll("button, a, div[role='button'], input[type='button'], input[type='submit']"));
+        for (const c of candidates) {
+          const txt = (c.textContent || c.getAttribute("aria-label") || c.getAttribute("title") || "").toLowerCase();
+          if (!txt) continue;
+          if (txt.includes("search") || txt.includes("find") || txt.includes("go") || txt.includes("submit")) return c;
+        }
+        // final attempt: any clickable element near container that is a button-like element
+        if (container) {
+          const nearby = container.querySelector("button, a, div[role='button'], input[type='button'], input[type='submit']");
+          if (nearby) return nearby;
+        }
+        // global fallback: first button with text
+        const anyGlobal = Array.from(document.querySelectorAll("button, a, div[role='button']")).find(b => {
+          const t = (b.textContent || "").toLowerCase();
+          return t.includes("search") || t.includes("find") || t.includes("go") || t.includes("submit");
+        });
+        return anyGlobal || null;
+      } catch {
+        return null;
+      }
+    };
+
+    const dispatchSyntheticEnter = (el) => {
+      try {
+        el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+        el.dispatchEvent(new KeyboardEvent("keypress", { key: "Enter", bubbles: true, cancelable: true }));
+        el.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", bubbles: true, cancelable: true }));
+      } catch {}
+    };
+
+    const attachEnterKeyHandler = (rootNode = document) => {
+      try {
+        const inputs = rootNode.querySelectorAll(searchInputSelectors);
+        inputs.forEach((input) => {
+          if (!input || input.__enterKeyAttached) return;
+          input.__enterKeyAttached = true;
+          input.addEventListener("keydown", (e) => {
+            if (e.key !== "Enter") return;
+            e.preventDefault();
+            try {
+              // ensure controlled value flows to React handlers
+              try { input.dispatchEvent(new Event("input", { bubbles: true })); } catch {}
+              try { input.dispatchEvent(new Event("change", { bubbles: true })); } catch {}
+
+              // prefer a submit button inside the same form
+              const form = input.closest("form");
+              if (form) {
+                const submitBtn = findSearchButton(form);
+                if (submitBtn) {
+                  setTimeout(() => {
+                    submitBtn.click();
+                  }, 40);
+                  return;
+                }
+                // fallback: dispatch form submit
+                setTimeout(() => {
+                  form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+                }, 40);
+                return;
+              }
+
+              // try to find a global search button
+              const globalBtn = findSearchButton(document);
+              if (globalBtn) {
+                setTimeout(() => { globalBtn.click(); }, 40);
+                return;
+              }
+
+              // attempt to find a nearby clickable element
+              const container = input.closest(".search, .search-box, .searchbar, .search-wrapper, .search-container") || input.parentElement;
+              const nearbyBtn = findSearchButton(container) ||
+                                findSearchButton(input.parentElement) ||
+                                container?.querySelector('button, a, div[role="button"]');
+              if (nearbyBtn) {
+                try { input.dispatchEvent(new Event("input", { bubbles: true })); } catch {}
+                dispatchSyntheticEnter(input);
+                setTimeout(() => { nearbyBtn.click(); }, 40);
+                return;
+              }
+
+              // Fallback: dispatch synthetic Enter to input to allow onKeyDown handlers in React to respond
+              dispatchSyntheticEnter(input);
+
+              // And as last fallback click any visually clickable sibling or parent
+              const fallbackClickable = input.parentElement?.querySelector('button, a, div[role="button"]');
+              if (fallbackClickable) {
+                setTimeout(() => { fallbackClickable.click(); }, 40);
+              }
+            } catch {}
+          });
+        });
+      } catch {}
+    };
+
+    // initial attach to inputs already in DOM
+    attachEnterKeyHandler(root);
+
+    // ensure future added inputs also get the listener
+    const inputObserver = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (!m.addedNodes) continue;
+        m.addedNodes.forEach((added) => {
+          try {
+            if (!(added instanceof Element)) return;
+            if (added.matches && added.matches(searchInputSelectors)) {
+              attachEnterKeyHandler(added);
+            } else {
+              attachEnterKeyHandler(added);
+            }
+          } catch {}
+        });
+      }
+    });
+
+    inputObserver.observe(root, { childList: true, subtree: true });
+
+    // cleanup observer on unmount
     return () => {
+      try { inputObserver.disconnect(); } catch {}
       clearTimeout(t);
       observer.disconnect();
     };
